@@ -20,8 +20,16 @@ Open http://127.0.0.1:5000. Run the route smoke tests with `python -m unittest d
 
 ## Scope and limitations
 
-This is a user-interface prototype, not a production assessment platform. Authentication, persistent storage, question submission, grading and reporting are not implemented. Some templates contain incomplete forms or navigation, and external stylesheets require internet access. No real student records should be entered. The original source has been cleaned of bundled virtual environments; debug mode is disabled and selected stylesheet paths corrected. Browser behavior and dependency installation remain unverified.
+This is a user-interface prototype, not a production assessment platform. Authentication, persistent storage, question submission, grading and reporting are not implemented. Some templates contain incomplete forms or navigation, and external stylesheets require internet access. No real student records should be entered. The original source has been cleaned of bundled virtual environments; debug mode is disabled and selected stylesheet paths corrected. The original route smoke test passed on the user’s Windows computer. Browser behavior remains unverified.
 
 ## Publication review
 
 Confirm authorship, external template and asset permissions, and any academic restrictions before public release. No new license is asserted.
+
+## Architecture
+
+`app.py` registers six read-only page routes. `template/` contains role-specific page layouts and assessment mockups, while `static/` provides stylesheets. `tests/test_routes.py` exercises the Flask test client without starting a server.
+
+## Validation
+
+Install requirements and run `python -m unittest discover -s tests -v`. Checks cover the existing six routes, a missing route and the three local CSS assets. These are HTTP-level smoke tests, not browser, authentication or grading tests.
